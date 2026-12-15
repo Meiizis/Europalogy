@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+.local/
+artifacts/
+.vs/
+.idea/
+*.user
+*.save
+*.sub
+*.log
+*.dll
+*.pdb
+config_player.xml
+serversettings.xml

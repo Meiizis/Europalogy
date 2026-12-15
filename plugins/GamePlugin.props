@@ -1,0 +1,31 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>Europalogy.$(MSBuildProjectName).$(GameTarget)</AssemblyName>
+    <GameAssembly Condition="'$(GameTarget)' == 'Server'">DedicatedServer</GameAssembly>
+    <DefineConstants Condition="'$(GameTarget)' == 'Client'">$(DefineConstants);CLIENT</DefineConstants>
+    <GameAssembly Condition="'$(GameTarget)' == 'Client'">Barotrauma</GameAssembly>
+    <OutputPath>bin/$(Configuration)/$(GameTarget)/</OutputPath>
+    <IntermediateOutputPath>obj/$(Configuration)/$(GameTarget)/</IntermediateOutputPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <!-- The game supplies these assemblies at runtime. Do not resolve or ship its transitive dependency graph. -->
+    <Reference>
+      <ExternallyResolved>true</ExternallyResolved>
+    </Reference>
+  </ItemDefinitionGroup>
+  <Target Name="ValidateInput" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(GameAssembly)' == '' or !Exists('$(GameDir)/$(GameAssembly).dll')"
+           Text="Pass -p:GameDir=... and -p:GameTarget=Client or Server." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="$(GameAssembly)" HintPath="$(GameDir)/$(GameAssembly).dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(GameDir)/0Harmony.dll" Private="false" />
+    <Reference Include="XNATypes" HintPath="$(GameDir)/XNATypes.dll" Private="false" />
+    <Reference Include="MonoGame.Framework.Windows.NetStandard" HintPath="$(GameDir)/MonoGame.Framework.Windows.NetStandard.dll" Private="false" />
+    <Reference Include="BarotraumaCore" HintPath="$(GameDir)/BarotraumaCore.dll" Private="false" />
+  </ItemGroup>
+</Project>
